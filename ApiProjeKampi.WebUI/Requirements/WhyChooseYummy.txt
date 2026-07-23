@@ -1,0 +1,42 @@
+﻿Harika, tasarımdaki yerinize tam oturması için başlıkları tam 4 kelime, metinleri ise tam 14 kelime olacak şekilde, "Neden Yummy?" temalı 3 yeni örnek hazırladım:
+
+Örnek 1
+BAŞLIK: Taptaze ve Doğal Lezzetler
+METİN: En kaliteli günlük taze ürünleri özenle seçiyor, her tabakta gerçek doğal lezzetleri sizlere sunuyoruz.
+
+Örnek 2
+BAŞLIK: Sıcak ve Samimi Atmosfer
+METİN: Sevdiklerinizle unutulmaz anılar biriktirmeniz için size her zaman şık ve huzur dolu ortam sağlıyoruz.
+
+Örnek 3
+BAŞLIK: Şefin Özel İmza Tarifleri
+METİN: Bildiğiniz klasik tatları mutfağımızın özgün yaratıcı dokunuşlarıyla bambaşka bir benzersiz gastronomi deneyimine tamamen dönüştürüyoruz.
+
+
+----------------------------------------------------
+
+
+
+Örnek 1 (Malzeme Odaklı)
+BAŞLIK: Taptaze Doğal Malzemelerle Hazırlanır
+METİN: En kaliteli günlük yerel ürünleri özenle seçerek, her tabakta gerçek doğal lezzetleri sizlere sunuyoruz.
+
+Örnek 2 (Şef ve Lezzet Odaklı)
+BAŞLIK: Şefimizin Yaratıcı İmza Lezzetleri
+METİN: Bildiğiniz klasik tatları, mutfağımızın özgün ve yaratıcı dokunuşlarıyla bambaşka bir gastronomi deneyimine tamamen dönüştürüyoruz.
+
+Örnek 3 (Mekan Odaklı)
+BAŞLIK: Sıcak ve Konforlu Atmosfer
+METİN: Sevdiklerinizle unutulmaz anılar biriktirmeniz için her zaman şık, samimi ve huzur dolu ortam sağlıyoruz.
+
+Örnek 4 (Hizmet Odaklı)
+BAŞLIK: Güler Yüzlü Misafirperverlik Anlayışı
+METİN: Kapımızdan girdiğiniz ilk andan itibaren sizi her zaman evimizde ağırladığımız özel misafirlerimiz gibi hissettiriyoruz.
+
+Örnek 5 (Deneyim Odaklı)
+BAŞLIK: Sadece Yemek Değil Deneyim
+METİN: Masanıza servis edilen her tabak, sadece karın doyuran yemeğin ötesinde eşsiz bir serüvene dönüşüyor.
+
+Örnek 6 (Akılda Kalıcılık Odaklı)
+BAŞLIK: Damakta İz Bırakan Tatlar
+METİN: Özenle hazırlanan zengin menümüzle, ilk lokmadan itibaren hafızanızdan silinmeyecek benzersiz bir lezzet şöleni yaşatıyoruz.

@@ -1,0 +1,465 @@
+﻿@model List<ResultYummyEventDto>
+
+@{
+    ViewData["Title"] = "YummyEventList";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    int count = 0;
+}
+
+<style>
+
+    body {
+        background: #f4f7fb;
+    }
+
+    .event-card {
+        border: none;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 18px 45px rgba(15,23,42,.08);
+    }
+
+    .event-header {
+        background: linear-gradient(135deg,#312e81,#4f46e5);
+        padding: 30px 35px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .event-title {
+        color: white;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .event-subtitle {
+        color: #dbeafe;
+        font-size: 15px;
+    }
+
+    .add-btn {
+        background: white;
+        color: #312e81;
+        padding: 13px 24px;
+        border-radius: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: .35s;
+    }
+
+        .add-btn:hover {
+            color: #312e81;
+            text-decoration: none;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(255,255,255,.25);
+        }
+
+    .stats-area {
+        background: #f8fafc;
+        padding: 28px;
+        border-bottom: 1px solid #edf2f7;
+    }
+
+    .stat-box {
+        background: white;
+        border-radius: 18px;
+        padding: 24px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(15,23,42,.05);
+    }
+
+    .stat-icon {
+        width: 65px;
+        height: 65px;
+        margin: auto;
+        margin-bottom: 15px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg,#6366f1,#8b5cf6);
+        color: white;
+        font-size: 24px;
+    }
+
+    .stat-number {
+        font-size: 30px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .stat-text {
+        color: #64748b;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead th {
+            background: #f8fafc;
+            color: #475569;
+            border: none;
+            padding: 18px;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        .table tbody td {
+            padding: 20px 18px;
+            vertical-align: middle;
+            border-top: 1px solid #edf2f7;
+        }
+
+        .table tbody tr {
+            transition: .30s;
+        }
+
+            .table tbody tr:hover {
+                background: #f8fbff;
+            }
+
+    .event-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        background: linear-gradient(135deg,#8b5cf6,#6366f1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 22px;
+    }
+
+    .event-name {
+        font-size: 17px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .event-description {
+        color: #64748b;
+        line-height: 1.7;
+        max-width: 550px;
+    }
+
+    .price-badge {
+        display: inline-block;
+        padding: 8px 18px;
+        border-radius: 30px;
+        background: linear-gradient(135deg,#22c55e,#16a34a);
+        color: white;
+        font-weight: 700;
+    }
+
+    .action-btn {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        color: white;
+        text-decoration: none;
+        margin-right: 6px;
+        transition: .30s;
+    }
+
+        .action-btn:hover {
+            color: white;
+            text-decoration: none;
+            transform: translateY(-4px);
+        }
+
+    .edit-btn {
+        background: #2563eb;
+    }
+
+    .delete-btn {
+        background: #ef4444;
+    }
+
+    .footer-area {
+        background: #fafafa;
+        padding: 22px 30px;
+        color: #64748b;
+        font-weight: 600;
+    }
+
+</style>
+
+<section class="section">
+
+    <div class="section-body">
+
+        <div class="row">
+
+            <div class="col-12">
+
+                <div class="card event-card">
+
+                    <div class="event-header">
+
+                        <div>
+
+                            <h2 class="event-title">
+
+                                <i class="fas fa-calendar-check mr-2"></i>
+
+                                Etkinlik Organizasyonları
+
+                            </h2>
+
+                            <div class="event-subtitle">
+
+                                Restoran organizasyonlarını buradan yönetebilirsiniz.
+
+                            </div>
+
+                        </div>
+
+                        <a href="/YummyEvent/CreateYummyEvent/" class="add-btn">
+
+                            <i class="fas fa-plus mr-2"></i>
+
+                            Yeni Organizasyon
+
+                        </a>
+
+                    </div>
+
+                    <div class="stats-area">
+
+                        <div class="row">
+
+                            <div class="col-lg-4">
+
+                                <div class="stat-box">
+
+                                    <div class="stat-icon">
+
+                                        <i class="fas fa-calendar-alt"></i>
+
+                                    </div>
+
+                                    <div class="stat-number">
+
+                                        @Model.Count
+
+                                    </div>
+
+                                    <div class="stat-text">
+
+                                        Toplam Organizasyon
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-4">
+
+                                <div class="stat-box">
+
+                                    <div class="stat-icon">
+
+                                        <i class="fas fa-glass-cheers"></i>
+
+                                    </div>
+
+                                    <div class="stat-number">
+
+                                        Premium
+
+                                    </div>
+
+                                    <div class="stat-text">
+
+                                        Etkinlik Kalitesi
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-4">
+
+                                <div class="stat-box">
+
+                                    <div class="stat-icon">
+
+                                        <i class="fas fa-star"></i>
+
+                                    </div>
+
+                                    <div class="stat-number">
+
+                                        100%
+
+                                    </div>
+
+                                    <div class="stat-text">
+
+                                        Aktif Hizmet
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>#</th>
+
+                                    <th></th>
+
+                                    <th>Organizasyon</th>
+
+                                    <th>Açıklama</th>
+
+                                    <th>Fiyat</th>
+
+                                    <th class="text-center">İşlemler</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var item in Model)
+                                {
+                                    count++;
+
+                                    <tr>
+
+                                        <td>
+                                            <strong>@count</strong>
+                                        </td>
+
+                                        <td>
+
+                                            <div class="event-icon">
+
+                                                <i class="fas fa-glass-cheers"></i>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="event-name">
+
+                                                @item.Title
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="event-description">
+
+                                                @item.Description
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <span class="price-badge">
+
+                                                <i class="fas fa-lira-sign mr-1"></i>
+
+                                                @item.Price ₺
+
+                                            </span>
+
+                                        </td>
+
+                                        <td class="text-center">
+
+                                            <a href="/YummyEvent/UpdateYummyEvent/@item.YummyEventId/"
+                                                   class="action-btn edit-btn"
+                                                   title="Güncelle">
+
+                                                <i class="fas fa-pen"></i>
+
+                                            </a>
+
+                                            <a href="/YummyEvent/DeleteYummyEvent/@item.YummyEventId/"
+                                                   class="action-btn delete-btn"
+                                                   title="Sil"
+                                                   onclick="return confirm('Bu organizasyonu silmek istediğinize emin misiniz?');">
+
+                                                <i class="fas fa-trash"></i>
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="footer-area">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <i class="fas fa-calendar-check mr-2"></i>
+
+                                Toplam <strong>@Model.Count</strong> adet organizasyon bulunmaktadır.
+
+                            </div>
+
+                            <div>
+
+                                <span class="badge badge-success px-3 py-2">
+
+                                    <i class="fas fa-check-circle mr-1"></i>
+
+                                    Organizasyon Sistemi Aktif
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

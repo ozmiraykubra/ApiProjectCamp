@@ -1,0 +1,22 @@
+﻿@model List<ApiProjeKampi.WebUI.Dtos.CategoryDtos.ResultCategoryDto>
+
+<ul class="nav nav-tabs d-flex justify-content-center" data-aos="fade-up" data-aos-delay="100">
+
+    <li class="nav-item">
+        <a class="nav-link @(ViewBag.CategoryId == 0 ? "active show" : "")"
+               href="/Default/Index?categoryId=0#menu">
+            <h4>Tüm Menü</h4>
+        </a>
+    </li>
+
+    @foreach (var item in Model)
+    {
+        <li class="nav-item">
+            <a class="nav-link @(ViewBag.CategoryId == item.CategoryId ? "active show" : "")"
+                   href="/Default/Index?categoryId=@item.CategoryId#menu">
+                <h4>@item.CategoryName</h4>
+            </a>
+        </li>
+    }
+
+</ul>

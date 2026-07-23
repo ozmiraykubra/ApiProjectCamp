@@ -1,0 +1,455 @@
+﻿@using ApiProjeKampi.WebUI.Dtos.FeaturesDtos
+@model List<ResultFeatureDto>
+
+@{
+    ViewData["Title"] = "FeatureList";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    int count = 0;
+}
+
+<style>
+
+    body {
+        background: #f4f7fb;
+    }
+
+    .feature-card {
+        border: none;
+        border-radius: 22px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 20px 45px rgba(20,30,60,.08);
+    }
+
+    .feature-header {
+        background: linear-gradient(135deg,#0f172a,#334155);
+        padding: 30px 35px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .feature-title {
+        color: white;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .feature-subtitle {
+        color: #cbd5e1;
+        margin-top: 6px;
+        font-size: 15px;
+    }
+
+    .create-btn {
+        background: white;
+        color: #0f172a;
+        text-decoration: none;
+        padding: 13px 24px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: .35s;
+    }
+
+        .create-btn:hover {
+            transform: translateY(-4px);
+            color: #0f172a;
+            text-decoration: none;
+        }
+
+    .stats-area {
+        background: #f8fafc;
+        padding: 28px;
+        border-bottom: 1px solid #edf2f7;
+    }
+
+    .stat-box {
+        background: white;
+        border-radius: 18px;
+        text-align: center;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(15,23,42,.06);
+    }
+
+    .stat-icon {
+        width: 65px;
+        height: 65px;
+        margin: auto;
+        margin-bottom: 15px;
+        border-radius: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg,#2563eb,#4f46e5);
+        color: white;
+        font-size: 24px;
+    }
+
+    .stat-number {
+        font-size: 30px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .stat-text {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead th {
+            background: #f8fafc;
+            border: none;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            font-size: 13px;
+            padding: 18px;
+        }
+
+        .table tbody td {
+            vertical-align: middle;
+            padding: 20px 18px;
+            border-top: 1px solid #edf2f7;
+        }
+
+        .table tbody tr {
+            transition: .30s;
+        }
+
+            .table tbody tr:hover {
+                background: #f8fbff;
+            }
+
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 20px;
+        background: linear-gradient(135deg,#6366f1,#2563eb);
+    }
+
+    .feature-title-text {
+        font-size: 17px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .feature-sub {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .description {
+        color: #475569;
+        max-width: 350px;
+        line-height: 1.7;
+    }
+
+    .action-btn {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        color: white;
+        text-decoration: none;
+        transition: .30s;
+        margin-right: 5px;
+    }
+
+        .action-btn:hover {
+            transform: translateY(-4px);
+            color: white;
+            text-decoration: none;
+        }
+
+    .edit-btn {
+        background: #2563eb;
+    }
+
+    .delete-btn {
+        background: #ef4444;
+    }
+
+    .footer-area {
+        padding: 22px 30px;
+        background: #fafafa;
+        color: #64748b;
+        font-weight: 600;
+    }
+
+</style>
+
+<section class="section">
+
+    <div class="section-body">
+
+        <div class="row">
+
+            <div class="col-12">
+
+                <div class="card feature-card">
+
+                    <div class="feature-header">
+
+                        <div>
+
+                            <h2 class="feature-title">
+
+                                <i class="fas fa-star mr-2"></i>
+
+                                Öne Çıkan Alan Yönetimi
+
+                            </h2>
+
+                            <div class="feature-subtitle">
+
+                                Ana sayfada gösterilen öne çıkan içerikleri buradan yönetebilirsiniz.
+
+                            </div>
+
+                        </div>
+
+                        @if (Model.Count != 1)
+                        {
+                            <a href="/Feature/CreateFeature/" class="create-btn">
+
+                                <i class="fas fa-plus mr-2"></i>
+
+                                Yeni Feature
+
+                            </a>
+                        }
+
+                    </div>
+
+                    <div class="stats-area">
+
+                        <div class="row">
+
+                            <div class="col-lg-4">
+
+                                <div class="stat-box">
+
+                                    <div class="stat-icon">
+
+                                        <i class="fas fa-star"></i>
+
+                                    </div>
+
+                                    <div class="stat-number">
+
+                                        @Model.Count
+
+                                    </div>
+
+                                    <div class="stat-text">
+
+                                        Toplam Feature
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-4">
+
+                                <div class="stat-box">
+
+                                    <div class="stat-icon">
+
+                                        <i class="fas fa-heading"></i>
+
+                                    </div>
+
+                                    <div class="stat-number">
+
+                                        @Model.Select(x=>x.Title).Distinct().Count()
+
+                                    </div>
+
+                                    <div class="stat-text">
+
+                                        Başlık
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-4">
+
+                                <div class="stat-box">
+
+                                    <div class="stat-icon">
+
+                                        <i class="fas fa-check-circle"></i>
+
+                                    </div>
+
+                                    <div class="stat-number">
+
+                                        @(Model.Count==1 ? "Aktif" : "Hazır")
+
+                                    </div>
+
+                                    <div class="stat-text">
+
+                                        Durum
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>#</th>
+
+                                    <th></th>
+
+                                    <th>Başlık</th>
+
+                                    <th>Alt Başlık</th>
+
+                                    <th>Açıklama</th>
+
+                                    <th class="text-center">İşlemler</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var item in Model)
+                                {
+                                    count++;
+
+                                    <tr>
+
+                                        <td>
+                                            <strong>@count</strong>
+                                        </td>
+
+                                        <td>
+
+                                            <div class="feature-icon">
+
+                                                <i class="fas fa-star"></i>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="feature-title-text">
+
+                                                @item.Title
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="feature-sub">
+
+                                                @item.SubTitle
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="description">
+
+                                                @item.Description
+
+                                            </div>
+
+                                        </td>
+
+                                        <td class="text-center">
+
+                                            <a href="/Feature/UpdateFeature/@item.FeatureId/"
+                                                   class="action-btn edit-btn"
+                                                   title="Güncelle">
+
+                                                <i class="fas fa-pen"></i>
+
+                                            </a>
+
+                                            <a href="/Feature/DeleteFeature/@item.FeatureId/"
+                                                   class="action-btn delete-btn"
+                                                   title="Sil"
+                                                   onclick="return confirm('Bu alanı silmek istediğinize emin misiniz?');">
+
+                                                <i class="fas fa-trash"></i>
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="footer-area">
+
+                        @if (Model.Count == 1)
+                        {
+                            <span style="color:#16a34a;">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                Sistemde yalnızca 1 adet Feature bulunmaktadır.
+                            </span>
+                        }
+                        else
+                        {
+                            <span style="color:#2563eb;">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Toplam <strong>@Model.Count</strong> Feature listeleniyor.
+                            </span>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

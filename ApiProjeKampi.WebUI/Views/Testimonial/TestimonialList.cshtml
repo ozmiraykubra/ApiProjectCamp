@@ -1,0 +1,465 @@
+﻿@model List<ResultTestimonialDto>
+
+@{
+    ViewData["Title"] = "TestimonialList";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    int count = 0;
+}
+
+<style>
+
+    body {
+        background: #f4f7fb;
+    }
+
+    .testimonial-card {
+        border: none;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 18px 45px rgba(15,23,42,.08);
+    }
+
+    .testimonial-header {
+        background: linear-gradient(135deg,#0f172a,#334155);
+        padding: 30px 35px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .testimonial-title {
+        color: white;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .testimonial-subtitle {
+        color: #cbd5e1;
+        font-size: 15px;
+    }
+
+    .add-btn {
+        background: white;
+        color: #0f172a;
+        padding: 13px 24px;
+        border-radius: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: .35s;
+    }
+
+        .add-btn:hover {
+            color: #0f172a;
+            text-decoration: none;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(255,255,255,.2);
+        }
+
+    .stats-area {
+        background: #f8fafc;
+        padding: 28px;
+        border-bottom: 1px solid #edf2f7;
+    }
+
+    .stat-box {
+        background: white;
+        border-radius: 18px;
+        text-align: center;
+        padding: 25px;
+        box-shadow: 0 10px 25px rgba(15,23,42,.05);
+    }
+
+    .stat-icon {
+        width: 65px;
+        height: 65px;
+        margin: auto;
+        margin-bottom: 15px;
+        border-radius: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg,#8b5cf6,#ec4899);
+        color: white;
+        font-size: 24px;
+    }
+
+    .stat-number {
+        font-size: 30px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .stat-text {
+        color: #64748b;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+        .table thead th {
+            background: #f8fafc;
+            color: #475569;
+            text-transform: uppercase;
+            font-size: 13px;
+            border: none;
+            padding: 18px;
+        }
+
+        .table tbody td {
+            padding: 20px 18px;
+            vertical-align: middle;
+            border-top: 1px solid #edf2f7;
+        }
+
+        .table tbody tr {
+            transition: .30s;
+        }
+
+            .table tbody tr:hover {
+                background: #f8fbff;
+            }
+
+    .customer-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: linear-gradient(135deg,#8b5cf6,#ec4899);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .customer-name {
+        font-size: 17px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .customer-title {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 30px;
+        background: #eef2ff;
+        color: #4f46e5;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .comment-box {
+        color: #64748b;
+        line-height: 1.7;
+        max-width: 550px;
+    }
+
+    .action-btn {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        color: white;
+        text-decoration: none;
+        margin-right: 6px;
+        transition: .30s;
+    }
+
+        .action-btn:hover {
+            color: white;
+            text-decoration: none;
+            transform: translateY(-4px);
+        }
+
+    .edit-btn {
+        background: #2563eb;
+    }
+
+    .delete-btn {
+        background: #ef4444;
+    }
+
+    .footer-area {
+        padding: 22px 30px;
+        background: #fafafa;
+        color: #64748b;
+        font-weight: 600;
+    }
+
+</style>
+
+<section class="section">
+
+    <div class="section-body">
+
+        <div class="row">
+
+            <div class="col-12">
+
+                <div class="card testimonial-card">
+
+                    <div class="testimonial-header">
+
+                        <div>
+
+                            <h2 class="testimonial-title">
+
+                                <i class="fas fa-comments mr-2"></i>
+
+                                Müşteri Yorumları
+
+                            </h2>
+
+                            <div class="testimonial-subtitle">
+
+                                Restoran müşterilerinin yorumlarını buradan yönetebilirsiniz.
+
+                            </div>
+
+                        </div>
+
+                        <a href="/Testimonial/CreateTestimonial/" class="add-btn">
+
+                            <i class="fas fa-plus mr-2"></i>
+
+                            Yeni Yorum
+
+                        </a>
+
+                    </div>
+
+                    <div class="stats-area">
+
+                        <div class="row">
+
+                            <div class="col-lg-4">
+
+                                <div class="stat-box">
+
+                                    <div class="stat-icon">
+
+                                        <i class="fas fa-users"></i>
+
+                                    </div>
+
+                                    <div class="stat-number">
+
+                                        @Model.Count
+
+                                    </div>
+
+                                    <div class="stat-text">
+
+                                        Toplam Yorum
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-4">
+
+                                <div class="stat-box">
+
+                                    <div class="stat-icon">
+
+                                        <i class="fas fa-star"></i>
+
+                                    </div>
+
+                                    <div class="stat-number">
+
+                                        5.0
+
+                                    </div>
+
+                                    <div class="stat-text">
+
+                                        Ortalama Memnuniyet
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-4">
+
+                                <div class="stat-box">
+
+                                    <div class="stat-icon">
+
+                                        <i class="fas fa-heart"></i>
+
+                                    </div>
+
+                                    <div class="stat-number">
+
+                                        100%
+
+                                    </div>
+
+                                    <div class="stat-text">
+
+                                        Aktif Yorum
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>#</th>
+
+                                    <th></th>
+
+                                    <th>Müşteri</th>
+
+                                    <th>Unvan</th>
+
+                                    <th>Yorum</th>
+
+                                    <th class="text-center">İşlemler</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var item in Model)
+                                {
+                                    count++;
+
+                                    <tr>
+
+                                        <td>
+                                            <strong>@count</strong>
+                                        </td>
+
+                                        <td>
+
+                                            <div class="customer-avatar">
+
+                                                @(item.nameSurname.Substring(0, 1).ToUpper())
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="customer-name">
+
+                                                @item.nameSurname
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <span class="customer-title">
+
+                                                @item.title
+
+                                            </span>
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="comment-box">
+
+                                                @item.comment
+
+                                            </div>
+
+                                        </td>
+
+                                        <td class="text-center">
+
+                                            <a href="/Testimonial/UpdateTestimonial/@item.testimonialId/"
+                                                   class="action-btn edit-btn"
+                                                   title="Güncelle">
+
+                                                <i class="fas fa-pen"></i>
+
+                                            </a>
+
+                                            <a href="/Testimonial/DeleteTestimonial/@item.testimonialId/"
+                                                   class="action-btn delete-btn"
+                                                   title="Sil"
+                                                   onclick="return confirm('Bu yorumu silmek istediğinize emin misiniz?');">
+
+                                                <i class="fas fa-trash"></i>
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="footer-area">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <i class="fas fa-comments mr-2"></i>
+
+                                Toplam <strong>@Model.Count</strong> adet müşteri yorumu bulunmaktadır.
+
+                            </div>
+
+                            <div>
+
+                                <span class="badge badge-success px-3 py-2">
+
+                                    <i class="fas fa-check-circle mr-1"></i>
+
+                                    Yorum Sistemi Aktif
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

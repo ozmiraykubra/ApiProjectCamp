@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ApiProjeKampi.WebApi/ApiProjeKampi.WebApi.csproj" />
+  <Project Path="ApiProjeKampi.WebUI/ApiProjeKampi.WebUI.csproj" Id="9c41cf3e-82a3-4f2e-8411-b7c05248d4ff" />
+</Solution>

@@ -1,0 +1,361 @@
+﻿@model List<ResultCategoryDto>
+
+@{
+    ViewData["Title"] = "CategoryList";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+    int count = 0;
+}
+
+<style>
+
+    body{
+        background:#f4f7fc;
+    }
+
+    .category-card{
+        border:none;
+        border-radius:22px;
+        overflow:hidden;
+        background:#fff;
+        box-shadow:0 15px 40px rgba(0,0,0,.07);
+    }
+
+    .category-header{
+        padding:30px;
+        background:linear-gradient(135deg,#0F172A,#1E293B);
+        color:white;
+    }
+
+    .category-header h3{
+        margin:0;
+        font-weight:700;
+        font-size:28px;
+    }
+
+    .category-header p{
+        margin-top:8px;
+        color:#cbd5e1;
+    }
+
+    .btn-create-category{
+        background:white;
+        color:#0F172A;
+        border:none;
+        border-radius:50px;
+        padding:12px 25px;
+        font-weight:600;
+        transition:.35s;
+    }
+
+        .btn-create-category:hover{
+            transform:translateY(-3px);
+            box-shadow:0 10px 25px rgba(255,255,255,.25);
+            color:#0F172A;
+        }
+
+    .table{
+        margin-bottom:0;
+    }
+
+        .table thead th{
+            border:none;
+            background:#f8fafc;
+            color:#64748B;
+            font-size:13px;
+            text-transform:uppercase;
+            letter-spacing:1px;
+            padding:18px;
+            font-weight:700;
+        }
+
+        .table tbody td{
+            padding:22px 18px;
+            vertical-align:middle;
+            border-top:1px solid #eef2f7;
+        }
+
+        .table tbody tr{
+            transition:.30s;
+        }
+
+            .table tbody tr:hover{
+                background:#f8fbff;
+                transform:scale(1.003);
+            }
+
+    .number-box{
+
+        width:42px;
+        height:42px;
+        border-radius:12px;
+        background:#EEF4FF;
+        color:#2563EB;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-weight:700;
+    }
+
+    .category-icon{
+
+        width:52px;
+        height:52px;
+        border-radius:15px;
+        background:linear-gradient(135deg,#2563EB,#3B82F6);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        color:white;
+        font-size:22px;
+    }
+
+    .category-name{
+
+        font-size:17px;
+        font-weight:700;
+        color:#1E293B;
+    }
+
+    .status{
+
+        display:inline-block;
+        padding:8px 18px;
+        border-radius:30px;
+        background:#DCFCE7;
+        color:#15803D;
+        font-weight:600;
+    }
+
+    .product-count{
+
+        background:#EFF6FF;
+        color:#2563EB;
+        padding:8px 18px;
+        border-radius:30px;
+        font-weight:600;
+    }
+
+    .action-btn{
+
+        width:42px;
+        height:42px;
+        border-radius:12px;
+        display:inline-flex;
+        justify-content:center;
+        align-items:center;
+        color:white;
+        text-decoration:none;
+        transition:.30s;
+        margin-right:8px;
+    }
+
+        .action-btn:hover{
+
+            transform:translateY(-3px);
+            color:white;
+        }
+
+    .btn-view{
+
+        background:#0EA5E9;
+    }
+
+    .btn-edit{
+
+        background:#F59E0B;
+    }
+
+    .btn-delete{
+
+        background:#EF4444;
+    }
+
+    .card-footer-modern{
+
+        padding:20px 30px;
+        background:#FAFBFC;
+        border-top:1px solid #eef2f7;
+        color:#64748B;
+        font-weight:600;
+    }
+
+</style>
+
+<section class="section">
+
+    <div class="section-body">
+
+        <div class="row">
+
+            <div class="col-12">
+
+                <div class="category-card">
+
+                    <div class="category-header d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <h3>
+                                <i class="fas fa-layer-group mr-2"></i>
+                                Kategori Yönetimi
+                            </h3>
+
+                            <p>
+                                Restoran kategorilerini buradan yönetebilirsiniz.
+                            </p>
+
+                        </div>
+
+                        <a href="/Category/CreateCategory/" class="btn-create-category">
+
+                            <i class="fas fa-plus-circle mr-2"></i>
+
+                            Yeni Kategori
+
+                        </a>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>#</th>
+
+                                    <th></th>
+
+                                    <th>Kategori</th>
+
+                                    <th>Durum</th>
+
+                                    <th>Ürün Sayısı</th>
+
+                                    <th class="text-center">İşlemler</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                @foreach(var item in Model)
+                                {
+                                    count++;
+
+                                    <tr>
+
+                                        <td>
+
+                                            <div class="number-box">
+                                                @count
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="category-icon">
+
+                                                <i class="fas fa-utensils"></i>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <div class="category-name">
+
+                                                @item.CategoryName
+
+                                            </div>
+
+                                        </td>
+
+                                        <td>
+
+                                            <span class="status">
+
+                                                <i class="fas fa-check-circle mr-1"></i>
+
+                                                Aktif
+
+                                            </span>
+
+                                        </td>
+
+                                        <td>
+
+                                            <span class="product-count">
+
+                                                <i class="fas fa-box-open mr-1"></i>
+
+                                                @Random.Shared.Next(5,50) Ürün
+
+                                            </span>
+
+                                        </td>
+
+                                        <td class="text-center">
+
+                                            <a href="/Category/ViewCategory/@item.CategoryId/"
+                                               class="action-btn btn-view"
+                                               title="Görüntüle">
+
+                                                <i class="fas fa-eye"></i>
+
+                                            </a>
+
+                                            <a href="/Category/UpdateCategory/@item.CategoryId/"
+                                               class="action-btn btn-edit"
+                                               title="Düzenle">
+
+                                                <i class="fas fa-pen"></i>
+
+                                            </a>
+
+                                            <a href="/Category/DeleteCategory/@item.CategoryId/"
+                                               onclick="return confirm('Kategori silinsin mi?')"
+                                               class="action-btn btn-delete"
+                                               title="Sil">
+
+                                                <i class="fas fa-trash"></i>
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="card-footer-modern">
+
+                        <i class="fas fa-chart-bar mr-2"></i>
+
+                        Toplam
+
+                        <strong>@Model.Count</strong>
+
+                        kategori bulunmaktadır.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
